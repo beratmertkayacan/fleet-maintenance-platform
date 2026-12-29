@@ -1,0 +1,24 @@
+# Gizli bilgiler: yalnızca .env.example repoya girer
+.env
+.env.*
+!.env.example
+local.settings.json
+
+# Ham ve işlenmiş veri yerelde kalır, repoda yalnızca indirme betiği durur
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node ve frontend çıktısı
+node_modules/
+dist/
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+.DS_Store
