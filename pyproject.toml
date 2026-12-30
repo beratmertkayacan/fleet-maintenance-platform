@@ -4,12 +4,13 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.170.4",
+    "psycopg[binary]>=3.3.11",
     "uvicorn>=0.58.0",
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["backend"]
-testpaths = ["backend/tests"]
+pythonpath = ["backend", "pipeline"]
+testpaths = ["backend/tests", "pipeline/tests"]
 
 [dependency-groups]
 dev = [
