@@ -10,9 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust # Yalnızca bu işin geçici veritabanı.
+          POSTGRES_DB: fleet
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres@localhost:5432/fleet
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -1 -f db/001_raw.sql
       - run: uv run --locked pytest
 
   deploy:
