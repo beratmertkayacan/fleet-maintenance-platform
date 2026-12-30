@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="Fleet Maintenance Platform")
+app = FastAPI(
+    title="Fleet Maintenance Platform",
+    description="Karar desteği verir, uçuşa elverişlilik kararı vermez.",
+)
 
 
 @app.get("/health")
