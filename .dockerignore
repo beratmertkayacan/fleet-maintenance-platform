@@ -1,0 +1,6 @@
+# Önce her şey dışarıda, sonra yalnızca gerekenler içeri alınır.
+*
+!pyproject.toml
+!uv.lock
+!backend/app
+**/__pycache__
