@@ -22,3 +22,8 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+
+# dbt çıktısı
+dbt/target/
+dbt/logs/
+dbt/.user.yml

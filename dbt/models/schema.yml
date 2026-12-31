@@ -1,0 +1,31 @@
+sources:
+  - name: raw
+    tables:
+      - name: sdr_report
+
+models:
+  - name: aircraft
+    columns:
+      - name: aircraft_id
+        data_tests: [unique, not_null]
+      - name: serial_number
+        data_tests: [not_null]
+
+  - name: defect
+    columns:
+      - name: report_number
+        data_tests: [unique, not_null]
+      - name: aircraft_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('aircraft')
+                field: aircraft_id
+      - name: difficulty_date
+        data_tests: [not_null]
+      - name: jasc_code
+        data_tests: [not_null]
+      - name: stage_code
+        data_tests: [not_null]
+      - name: discrepancy
+        data_tests: [not_null]

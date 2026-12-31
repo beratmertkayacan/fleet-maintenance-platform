@@ -1,0 +1,6 @@
+name: fleet
+version: "1.0"
+profile: fleet
+
+flags:
+  send_anonymous_usage_stats: false
