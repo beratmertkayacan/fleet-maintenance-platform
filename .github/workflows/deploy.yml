@@ -26,6 +26,9 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -1 -f db/001_raw.sql
       - run: uv run --locked pytest
+      - run: uv run --locked dbt build --project-dir dbt --profiles-dir dbt
+        env:
+          PGPORT: 5432
 
   deploy:
     needs: test
